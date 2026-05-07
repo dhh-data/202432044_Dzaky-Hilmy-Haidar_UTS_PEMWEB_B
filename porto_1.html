@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisis Saham Global - Dzaky Hilmy Haidar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-corporate sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">DHH Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html"> <i class="fas fa-arrow-left me-1"></i> Kembali</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="artikel-konten">
+        <header>
+            <h1>Analisis Komparatif Indeks Saham Global: Risiko, Return, dan Korelasi Pasar</h1>
+            <div class="meta">Diterbitkan pada: 4 Mei 2026 | Penulis: Dzaky Hilmy Haidar</div>
+        </header>
+
+        <div class="row justify-content-center my-4">
+            <div class="col-md-10 text-center">
+                <img src="Hasil_Porto_Data Analyst_1.png" alt="Visualisasi Analisis Saham Global" class="img-fluid rounded shadow-sm">
+                <p class="text-muted mt-2 small italic">Gambar 1.1: Dashboard visualisasi korelasi dan tren harga indeks saham global.</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>1. Ringkasan Eksekutif</h2>
+            <p>
+                Proyek ini menganalisis performa 14 indeks bursa saham global (seperti NYSE, Nasdaq, HSI, dan N225) menggunakan data historis harian. Tujuan utamanya adalah untuk mengidentifikasi tren pertumbuhan jangka panjang, memetakan profil risiko vs. imbal hasil (<em>risk vs return</em>), serta melihat sejauh mana ketergantungan antar bursa saham di seluruh dunia.
+            </p>
+            
+            <div class="highlight-box">
+                <strong>Temuan Utama:</strong>
+                <ul>
+                    <li><strong>Pertumbuhan Tertinggi:</strong> Indeks teknologi (Nasdaq/IXIC) dan bursa India (NSEI) menunjukkan pertumbuhan tahunan di atas 11%.</li>
+                    <li><strong>Efisiensi Risiko:</strong> Indeks NYSE (NYA) menawarkan volatilitas terendah, menjadikannya pilihan lebih aman bagi investor konservatif.</li>
+                    <li><strong>Korelasi Global:</strong> Sentimen pasar Amerika Serikat tetap menjadi penggerak utama bagi bursa global lainnya.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Metodologi & Pre-processing</h2>
+            <p>Data yang digunakan berasal dari dataset <em>indexData.csv</em> di Kaggle yang mencakup harga pembukaan, penutupan, dan volume transaksi (>110.000 baris data).</p>
+            <ul>
+                <li><strong>Pembersihan Data:</strong> Menghapus sekitar 2.204 baris data kosong untuk menjaga integritas statistik.</li>
+                <li><strong>Optimasi Memori:</strong> Konversi tipe data ke <code>float32</code> untuk mempercepat pemrosesan.</li>
+                <li><strong>Feature Engineering:</strong> Perhitungan <em>Daily Returns</em> serta indikator teknikal <em>Moving Average</em> (MA50 & MA200).</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Analisis & Insight Utama</h2>
+            
+            <h3>A. Analisis Tren Jangka Panjang (Moving Averages)</h3>
+            <p>Melalui grafik pergerakan harga, ditemukan fenomena <strong>'Golden Cross'</strong> dan <strong>'Death Cross'</strong>. Ketika MA50 memotong MA200 ke atas, pasar cenderung memasuki fase <em>bullish</em> yang kuat, memberikan momentum objektif bagi investor.</p>
+
+            <h3>B. Matriks Korelasi Global</h3>
+            <p>Heatmap korelasi menunjukkan angka di atas 0.80 antar mayoritas bursa, membuktikan adanya <em>contagion effect</em> (efek penularan). Namun, indeks tertentu menunjukkan korelasi lebih rendah yang memberikan peluang diversifikasi.</p>
+
+            <h3>C. Profil Risiko vs Imbal Hasil</h3>
+            <p>Visualisasi menunjukkan bahwa volatilitas tinggi tidak selalu berbanding lurus dengan return tertinggi. Ini menekankan pentingnya pemilihan indeks berdasarkan efisiensi pasar.</p>
+        </section>
+
+        <div class="section-download">
+            <h3>Exploratory Data Analysis (EDA)</h3>
+            <p>Proyek ini dikerjakan menggunakan Python, Pandas, dan Seaborn. Anda dapat melihat dokumentasi teknis melalui tautan di bawah.</p>
+            <a href="https://nbviewer.org/github/dhh-data/Data-Analysis_Porto_1/blob/main/Untitled.ipynb" target="_blank" class="btn-cv-custom">
+                <i class="fas fa-code"></i> Lihat Source Code
+            </a>
+        </div>
+    </div>
+
+     <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0 text-sub">
+                &copy; 2026 <span class="text-white fw-bold">Dzaky Hilmy Haidar</span>. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    
+    <script src="logic.js"></script>
+</body>
+</html>

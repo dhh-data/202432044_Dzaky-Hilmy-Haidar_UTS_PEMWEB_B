@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake Detection Analysis - Dzaky Hilmy Haidar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-corporate sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">DHH Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html"> <i class="fas fa-arrow-left me-1"></i> Kembali</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="artikel-konten">
+        <header>
+            <h1>Deepfake Detection Analysis: Identifikasi Media Sintetis & Audit Karakteristik AI</h1>
+            <div class="meta">Diterbitkan pada: 7 Mei 2026 | Penulis: Dzaky Hilmy Haidar</div>
+        </header>
+
+        <div class="row justify-content-center my-4">
+            <div class="col-md-10 text-center">
+                <img src="Projek_2.png" alt="Analisis Deteksi Deepfake" class="img-fluid rounded shadow-sm">
+                <p class="text-muted mt-2 small italic">Gambar 2.1: Audit distribusi metode generatif dan skor kepercayaan deteksi.</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>1. Ringkasan Eksekutif</h2>
+            <p>
+                Di era kemajuan AI generatif tahun 2026, kemampuan membedakan antara media autentik dan manipulasi digital menjadi sangat krusial bagi keamanan siber. Proyek ini melakukan audit data terhadap dataset deteksi deepfake yang mencakup lebih dari 6.500 sampel wajah asli dan buatan AI (StyleGAN3).
+            </p>
+            
+            <div class="highlight-box">
+                <strong>Temuan Utama:</strong>
+                <ul>
+                    <li><strong>Akurasi & Kepercayaan:</strong> Skor kepercayaan (<em>confidence score</em>) rata-rata >0.90 pada kondisi standar, namun menurun pada kualitas rendah.</li>
+                    <li><strong>Dominasi Metode:</strong> StyleGAN3 menjadi kontributor utama media sintetis dengan tekstur halus namun anomali pada detail latar belakang.</li>
+                    <li><strong>Audit Bias:</strong> Variasi kesulitan deteksi ditemukan pada kelompok umur tertentu, menekankan perlunya dataset yang lebih beragam.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Metodologi & Pre-processing</h2>
+            <p>Analisis dilakukan pada metadata forensik gambar wajah untuk mengukur performa algoritma pendeteksi.</p>
+            <ul>
+                <li><strong>Pembersihan Data:</strong> Memastikan integritas kolom label dan format koleksi data.</li>
+                <li><strong>Kategorisasi:</strong> Mengelompokkan data berdasarkan resolusi (High vs Medium) dan tingkat kesulitan (Easy, Medium, Hard).</li>
+                <li><strong>Optimasi:</strong> Menggunakan teknik <em>vectorization</em> untuk pengolahan statistik distribusi metode secara cepat.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Analisis & Insight Utama</h2>
+            
+            <h3>A. Analisis Metode Generatif vs Akurasi</h3>
+            <p>Melalui perbandingan <em>Confidence Score</em>, ditemukan metode generatif mana yang paling sulit dideteksi. Hal ini krusial bagi tim keamanan untuk mengidentifikasi metode manipulasi yang paling sering lolos dari filter otomatis.</p>
+
+            <h3>B. Hubungan Resolusi & Kesulitan Deteksi</h3>
+            <p>Visualisasi menunjukkan bahwa resolusi rendah (<em>Low Res</em>) meningkatkan kesulitan deteksi secara signifikan. Ini membuktikan pola di mana pelaku sengaja menurunkan kualitas gambar untuk mengelabui algoritma.</p>
+
+            <h3>C. Audit Bias Demografis (Gender & Age)</h3>
+            <p>Analisis distribusi label terhadap kelompok umur menunjukkan kerentanan model deteksi terhadap kelompok tertentu (misalnya lansia). Ini merupakan poin penting dalam etika AI dan moderasi konten.</p>
+        </section>
+
+        <section>
+            <h2>4. Kesimpulan & Rekomendasi Keamanan</h2>
+            <p>Berdasarkan audit data tersebut, langkah strategis yang direkomendasikan adalah:</p>
+            <ol>
+                <li><strong>Penguatan Model:</strong> Pelatihan khusus pada gambar berkualitas rendah dan kompresi tinggi.</li>
+                <li><strong>Mitigasi Bias:</strong> Menambah sampel data pada kelompok demografis dengan tingkat kesulitan "Hard".</li>
+                <li><strong>Forensik Digital:</strong> Mengintegrasikan metadata sebagai lapisan pertahanan tambahan dalam verifikasi identitas.</li>
+            </ol>
+        </section>
+
+        <div class="section-download">
+            <h3>Data Forensics Project</h3>
+            <p>Analisis ini menggunakan dataset metadata forensik untuk mengevaluasi bias dan akurasi model AI. Dokumentasi teknis tersedia melalui tautan di bawah.</p>
+            <a href="https://nbviewer.org/github/dhh-data/Data-Analysis_Porto_2/blob/main/Untitled.ipynb" target="_blank" class="btn-cv-custom">
+                <i class="fas fa-code"></i> Lihat Source Code
+            </a>
+        </div>
+    </div>
+
+     <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0 text-sub">
+                &copy; 2026 <span class="text-white fw-bold">Dzaky Hilmy Haidar</span>. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    
+    <script src="logic.js"></script>
+</body>
+</html>

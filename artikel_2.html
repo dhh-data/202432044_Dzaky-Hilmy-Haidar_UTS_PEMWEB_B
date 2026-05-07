@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Farming IoT - Dzaky Hilmy Haidar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-corporate sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">DHH Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="blog.html"> <i class="fas fa-arrow-left me-1"></i> Kembali</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="artikel-konten">
+        <header>
+            <h1>Inovasi Smart Farming: Otomasi Pertanian Berbasis Arduino Uno</h1>
+            <div class="meta">Diterbitkan pada: 7 Mei 2026 | Penulis: Dzaky Hilmy Haidar</div>
+        </header>
+
+        <section>
+            <h2>Pendahuluan</h2>
+            <p>
+                Pertanian modern menghadapi tantangan besar dalam efisiensi penggunaan sumber daya, terutama air. Proyek <strong>Smart Farming Berbasis Arduino Uno</strong> ini dikembangkan sebagai solusi untuk mengotomatiskan pemantauan kondisi lingkungan dan sistem penyiraman tanaman secara tepat guna.
+            </p>
+            <p>
+                Dengan memanfaatkan sensor kelembaban tanah dan suhu, sistem ini mampu mengambil keputusan secara <em>real-time</em> untuk menjaga kondisi optimal tanaman tanpa memerlukan intervensi manual yang konstan.
+            </p>
+        </section>
+
+        <section>
+            <h2>Arsitektur Sistem & Komponen Utama</h2>
+            <p>
+                Sistem ini dibangun dengan mengintegrasikan beberapa komponen elektronik utama yang bekerja secara sinergis di bawah kendali mikrokontroler Arduino Uno:
+            </p>
+
+            <h3>1. Sensor dan Input</h3>
+            <ul>
+                <li><strong>Soil Moisture Sensor:</strong> Mendeteksi tingkat kelembaban tanah secara akurat untuk menentukan kebutuhan air.</li>
+                <li><strong>Sensor DHT11:</strong> Memantau suhu dan kelembaban udara di sekitar area pertanian.</li>
+            </ul>
+
+            <h3>2. Aktuator dan Output</h3>
+            <ul>
+                <li><strong>Micro Servo:</strong> Berfungsi sebagai penggerak otomatis katup air saat tanah terdeteksi kering.</li>
+                <li><strong>LCD 16x2 dengan I2C:</strong> Menampilkan data visual kondisi lingkungan secara langsung di lapangan.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Logika Operasional:</strong>
+                <p>Sistem membaca data sensor secara berkala. Jika kelembaban tanah berada di bawah ambang batas (kering), Arduino memerintahkan Servo untuk membuka katup air hingga tingkat kelembaban kembali ideal.</p>
+            </div>
+
+            <h3>3. Hasil Uji Coba & Pengembangan</h3>
+            <p>
+                Berdasarkan pengujian, penggunaan LCD I2C mempermudah pemantauan status perangkat secara praktis. Rencana pengembangan ke depan mencakup integrasi modul <strong>ESP32</strong> untuk pemantauan jarak jauh (IoT) dan penggunaan panel surya sebagai sumber energi mandiri.
+            </p>
+        </section>
+
+        <div class="section-download">
+            <h3>Lihat Laporan Projek Lengkap</h3>
+            <p>Dokumen ini dirangkum dari Laporan Proyek UTS IoT Kelompok DRS. Anda dapat mengakses detail teknis dan skema rangkaian melalui tautan di bawah.</p>
+            <a href="https://drive.google.com/file/d/1x4gu3IxycbnJjFdXCc9LZn74HdAkCNi0/view?usp=sharing" target="_blank" class="btn-cv-custom">
+                <i class="fas fa-file-pdf"></i> Buka Laporan IoT (PDF)
+            </a>
+        </div>
+    </div>
+
+     <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0 text-sub">
+                &copy; 2026 <span class="text-white fw-bold">Dzaky Hilmy Haidar</span>. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+    
+    <script src="logic.js"></script>
+</body>
+</html>
