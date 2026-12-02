@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Keuangan Internal PT Mirai Energy Supply - Dzaky Hilmy Haidar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-corporate sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">DHH Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html"> <i class="fas fa-arrow-left me-1"></i> Kembali</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="artikel-konten">
+        <header>
+            <h1>Sistem Keuangan Internal PT Mirai Energy Supply: Kas, Approval, Quotation, Invoice & Payroll</h1>
+            <div class="meta">Diperbarui pada: 2 Desember 2026 | Penulis: Dzaky Hilmy Haidar</div>
+        </header>
+
+        <section>
+            <h2>1. Ringkasan Eksekutif</h2>
+            <p>Sistem informasi keuangan internal untuk <strong>PT Mirai Energy Supply (MES)</strong> yang saya bangun bersama peran saya sebagai Software Developer. Sistem ini memusatkan pencatatan keuangan dalam satu aplikasi web yang menjaga alur pengajuan dana, persetujuan berjenjang, pembayaran, buku kas, dokumen komersial (quotation &amp; invoice), piutang, hingga penggajian, lengkap dengan pembatasan akses per peran dan jejak audit.</p>
+
+            <div class="highlight-box">
+                <strong>Sorotan Utama:</strong>
+                <ul>
+                    <li><strong>21 entitas data</strong> (proyek, kategori biaya, pihak, rekening bank, pembayaran, invoice, payroll, dll.) dengan <em>data dictionary</em> dan ERD.</li>
+                    <li><strong>5 peran pengguna</strong> (Admin, Finance, PIC Proyek, COO, CEO) dengan matriks izin (RBAC) yang terpusat.</li>
+                    <li><strong>Dikembangkan bertahap</strong> dalam 5 tahap rilis (Tahap 0&ndash;4), dari fondasi data hingga modul migrasi data awal.</li>
+                    <li><strong>28 berkas pengujian</strong> otomatis (unit, feature, dan skenario UAT) untuk menjaga aturan bisnis kritis.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Latar Belakang & Kebutuhan</h2>
+            <p>Sebagai perusahaan perdagangan dan rantai pasok energi, MES membutuhkan kontrol kas yang rapi: setiap pengeluaran proyek harus diajukan, diperiksa, disetujui, lalu dibayar dengan bukti yang tertelusur. Saya mengumpulkan kebutuhan dari para stakeholder, lalu menerjemahkannya menjadi aturan sistem: siapa boleh mengajukan, siapa yang wajib menyetujui, kapan sebuah transaksi dianggap final, dan data apa yang tidak boleh dilihat peran tertentu.</p>
+        </section>
+
+        <section>
+            <h2>3. Fitur & Modul Utama</h2>
+            <ul>
+                <li><strong>Master Data:</strong> proyek, kategori biaya, pihak (customer/vendor), dan rekening bank dengan <em>soft delete</em> serta fitur pulihkan.</li>
+                <li><strong>Pengajuan &amp; Approval:</strong> alur Finance &rarr; COO/CEO berdasarkan ambang nominal. Pengaju tidak dapat menyetujui pengajuannya sendiri, dan kasus pemeriksa = pengaju diberi penanda khusus (<em>segregation of duties</em>).</li>
+                <li><strong>Pembayaran &amp; Buku Kas:</strong> pembayaran bertahap, dana talangan pribadi dan pelunasannya, refund/reversal, serta saldo kas per rekening dengan bukti terlampir.</li>
+                <li><strong>Dokumen Komersial:</strong> quotation (dengan revisi dan persetujuan), invoice, nota koreksi, penomoran dokumen otomatis, dan laporan umur piutang (<em>aging</em>).</li>
+                <li><strong>Payroll:</strong> periode gaji dan slip gaji dengan nominal terenkripsi menggunakan kunci terpisah, sehingga Admin dan COO tidak dapat melihat detail gaji.</li>
+                <li><strong>Audit &amp; Notifikasi:</strong> log sebelum/sesudah perubahan (aktor, waktu, IP) yang bersifat <em>append-only</em>, serta notifikasi dalam aplikasi.</li>
+                <li><strong>Migrasi Data:</strong> modul impor/ekspor (template CSV) dan mode <em>read-only freeze</em> untuk perpindahan dari pencatatan lama ke sistem.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Keputusan Desain & Pengendalian Internal</h2>
+            <p>Beberapa keputusan teknis yang paling berdampak:</p>
+            <ul>
+                <li><strong>Pengaman berlapis:</strong> aturan bisnis diterapkan di aplikasi sekaligus di database melalui <em>trigger</em> dan <em>CHECK constraint</em>, sehingga transaksi yang sudah dibayar, invoice terbit, dan slip gaji terkunci tidak dapat diubah dan penghapusan fisik ditolak.</li>
+                <li><strong>Parameter berversi:</strong> tarif, ambang approval, dan aturan pembulatan disimpan sebagai parameter yang dapat diubah Admin dan tercatat di audit, bukan ditulis permanen di kode.</li>
+                <li><strong>Pembatasan login:</strong> percobaan masuk dibatasi (5 kali per 5 menit per email+IP) dan akun nonaktif otomatis ditolak.</li>
+                <li><strong>Lampiran privat:</strong> bukti pembayaran hanya dapat diunduh setelah melewati otorisasi, tidak lewat tautan publik.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>5. Peran & Hasil</h2>
+            <p>Saya mengerjakan proyek ini secara end-to-end: pengumpulan kebutuhan, perancangan skema database, implementasi aplikasi, pengujian, hingga dokumentasi teknis. Hasilnya adalah fondasi sistem keuangan yang dirancang agar dapat diaudit dan dikembangkan modul demi modul tanpa merombak struktur data.</p>
+        </section>
+
+        <section>
+            <h2>6. Teknologi yang Digunakan</h2>
+            <p>Aplikasi dibangun dengan ekosistem Laravel modern dan antarmuka reaktif tanpa SPA terpisah.</p>
+            <div class="tech-badges">
+                <span class="tech-badge">Laravel 13</span><span class="tech-badge">PHP</span><span class="tech-badge">Livewire</span><span class="tech-badge">Tailwind CSS</span><span class="tech-badge">MySQL 8</span><span class="tech-badge">DomPDF</span><span class="tech-badge">PHPUnit</span>
+            </div>
+        </section>
+
+        <div class="section-download">
+            <h3>Proyek Internal Perusahaan</h3>
+            <p>Sistem ini digunakan secara internal oleh PT Mirai Energy Supply sehingga kode sumber tidak dipublikasikan. Hubungi saya untuk diskusi atau demo singkat.</p>
+            <a href="contact.html" class="btn-cv-custom">
+                <i class="fas fa-envelope"></i> Hubungi Saya
+            </a>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0 text-sub">
+                &copy; 2026 <span class="text-white fw-bold">Dzaky Hilmy Haidar</span>. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="logic.js"></script>
+</body>
+</html>

@@ -440,3 +440,85 @@ body {
     #artikel-konten h1 { font-size: 1.6rem; }
     #artikel-konten h2 { font-size: 1.4rem; }
 }
+/* =========================================
+   6. TAMBAHAN: FOTO PROFIL, BADGE TEKNOLOGI, TIMELINE
+   ========================================= */
+.profile-photo {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 18%;
+}
+
+#artikel-konten .tech-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+#artikel-konten .tech-badge {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: var(--accent-main);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#artikel-konten ul li,
+#artikel-konten ol li {
+    color: #ccd6f6;
+    margin-bottom: 8px;
+}
+
+#artikel-konten a:not(.btn-cv-custom) {
+    color: var(--accent-main);
+}
+
+#artikel-konten table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 25px;
+    color: #ccd6f6;
+}
+
+#artikel-konten table th,
+#artikel-konten table td {
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    vertical-align: top;
+}
+
+#artikel-konten table th {
+    background: rgba(56, 189, 248, 0.08);
+    color: var(--accent-main);
+    width: 34%;
+    text-align: left;
+}
+
+/* --- Halaman Pengalaman: badge periode & judul bagian --- */
+#halaman-pengalaman .period {
+    color: var(--accent-main);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+#halaman-pengalaman .org {
+    color: var(--text-sub) !important;
+}
+
+#halaman-pengalaman .section-title {
+    border-left: 5px solid var(--accent-sub);
+    padding-left: 15px;
+}
+
+@media (max-width: 768px) {
+    #artikel-konten table th { width: 40%; }
+}
+
+/* Tabel tetap muat di layar kecil */
+#artikel-konten table td,
+#artikel-konten table th { word-break: break-word; overflow-wrap: anywhere; }
+#artikel-konten img { max-width: 100%; height: auto; }

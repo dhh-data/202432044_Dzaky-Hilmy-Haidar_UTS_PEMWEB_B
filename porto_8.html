@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GardenTech Smart Garden IoT - Dzaky Hilmy Haidar</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styling.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-corporate sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">DHH Portfolio</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto text-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="portfolio.html"> <i class="fas fa-arrow-left me-1"></i> Kembali</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div id="artikel-konten">
+        <header>
+            <h1>GardenTech: Dashboard Smart Garden Berbasis IoT (ESP32, MQTT, FastAPI)</h1>
+            <div class="meta">Diperbarui pada: 2 Desember 2026 | Penulis: Dzaky Hilmy Haidar</div>
+        </header>
+
+        <div class="row justify-content-center my-4">
+            <div class="col-md-10 text-center">
+                <img src="img_gardentech.png" alt="Dashboard GardenTech Smart Garden" class="img-fluid rounded shadow-sm">
+                <p class="text-muted mt-2 small italic">Gambar 8.1: Dashboard GardenTech (ditampilkan dengan data demo) berisi sensor, tren kelembapan, kontrol pompa, dan log aktivitas.</p>
+            </div>
+        </div>
+
+        <section>
+            <h2>1. Ringkasan Eksekutif</h2>
+            <p><strong>GardenTech</strong> adalah sistem informasi berbasis web untuk memantau dan mengendalikan kebun cerdas (<em>Smart Garden</em>). Perangkat ESP32 dengan berbagai sensor mengirim data secara <em>real-time</em> melalui MQTT, lalu backend menyimpannya dan dashboard menampilkannya. Proyek kelompok (Kelompok 3) ini dikerjakan pada mata kuliah Pemrograman IoT.</p>
+
+            <div class="highlight-box">
+                <strong>Sorotan Utama:</strong>
+                <ul>
+                    <li><strong>Pipeline IoT lengkap:</strong> ESP32 &rarr; broker HiveMQ Cloud (MQTT) &rarr; backend FastAPI &rarr; database MySQL &rarr; dashboard web.</li>
+                    <li><strong>Dua arah:</strong> dashboard tidak hanya memantau, tetapi juga mengirim perintah ke pompa, buzzer, dan LED.</li>
+                    <li><strong>Penyiraman otomatis</strong> berdasarkan ambang batas kelembapan tanah yang dapat diatur, plus mode siram manual.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>2. Perangkat & Sensor</h2>
+            <ul>
+                <li><strong>ESP32 DevKit V1</strong> sebagai mikrokontroler utama.</li>
+                <li><strong>Soil Moisture Sensor</strong> untuk kelembapan tanah dan <strong>DHT22</strong> untuk suhu serta kelembapan udara.</li>
+                <li><strong>Sensor arus INA219</strong> untuk memantau tegangan dan daya pompa.</li>
+                <li><strong>Sensor Ultrasonic</strong> untuk mendeteksi objek atau hama di area kebun.</li>
+                <li><strong>Aktuator:</strong> pompa air mini DC (via relay), buzzer alarm, dan LED indikator.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>3. Fitur Dashboard</h2>
+            <ul>
+                <li>Kartu ringkasan sensor dan <strong>grafik tren</strong> kelembapan tanah menggunakan Chart.js.</li>
+                <li>Halaman <strong>Devices, Sensors, Actuators, Charts &amp; History, dan Logs</strong> untuk pemantauan dan penelusuran riwayat.</li>
+                <li>Pengaturan koneksi backend/MQTT serta <strong>manajemen pengguna</strong> berbasis peran dengan autentikasi token (JWT).</li>
+                <li>Mode demo dengan data dummy sehingga antarmuka dapat dicoba tanpa perangkat keras.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>4. Arsitektur Backend</h2>
+            <p>Backend FastAPI menyusun pesan MQTT yang masuk per-topik (misalnya <code>sensor/soil</code>, <code>sensor/suhu</code>, <code>sensor/daya</code>) menjadi satu snapshot pembacaan sensor, lalu menyimpannya ke MySQL melalui SQLAlchemy. Untuk arah sebaliknya, backend mempublikasikan perintah ON/OFF ke topik kontrol aktuator. Struktur kode dipisah ke <code>api</code>, <code>models</code>, <code>schemas</code>, dan <code>database</code> agar rapi dan mudah dikembangkan.</p>
+        </section>
+
+        <section>
+            <h2>5. Peran & Hasil</h2>
+            <p>Pada proyek kelompok ini saya terlibat dalam pengembangan sistem informasi berbasis web yang menjadi tugas akhir mata kuliah. Dari proyek ini saya belajar menyambungkan perangkat keras, protokol pesan, API, database, dan antarmuka menjadi satu sistem yang utuh. Topik ini juga saya bahas lebih lanjut pada artikel <a href="artikel_2.html">Smart Farming: Arduino Uno</a>.</p>
+        </section>
+
+        <section>
+            <h2>6. Teknologi yang Digunakan</h2>
+            <p>Kombinasi perangkat keras, protokol IoT, dan teknologi web.</p>
+            <div class="tech-badges">
+                <span class="tech-badge">ESP32</span><span class="tech-badge">MQTT (HiveMQ)</span><span class="tech-badge">FastAPI</span><span class="tech-badge">Python</span><span class="tech-badge">SQLAlchemy</span><span class="tech-badge">MySQL</span><span class="tech-badge">JWT</span><span class="tech-badge">HTML/CSS/JS</span><span class="tech-badge">Chart.js</span>
+            </div>
+        </section>
+
+        <div class="section-download">
+            <h3>Proyek Kelompok Pemrograman IoT</h3>
+            <p>Tertarik dengan IoT, otomasi pertanian cerdas, atau ingin berkolaborasi? Silakan hubungi saya.</p>
+            <a href="contact.html" class="btn-cv-custom">
+                <i class="fas fa-envelope"></i> Hubungi Saya
+            </a>
+        </div>
+    </div>
+
+    <footer class="py-4 mt-5">
+        <div class="container text-center">
+            <p class="mb-0 text-sub">
+                &copy; 2026 <span class="text-white fw-bold">Dzaky Hilmy Haidar</span>. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="logic.js"></script>
+</body>
+</html>
